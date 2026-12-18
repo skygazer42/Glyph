@@ -1,3 +1,5 @@
+import { deploymentPath } from './deploymentPath.js'
+
 // Only the standard appliance result contract carries these monetary units.
 export function getSubsidyResult(metadata) {
   const engine = metadata?.engine_result
@@ -40,7 +42,7 @@ export function getSourceUrl(path) {
   } catch {
     return ''
   }
-  return /^\/(?:api\/uploads|resources)\//.test(path) || /^\/api\/knowledge\/documents\/[^/]+\/source(?:[?#]|$)/.test(path) ? path : ''
+  return /^\/(?:api\/uploads|resources)\//.test(path) || /^\/api\/knowledge\/documents\/[^/]+\/source(?:[?#]|$)/.test(path) ? deploymentPath(path) : ''
 }
 
 export function getPolicySources(metadata) {

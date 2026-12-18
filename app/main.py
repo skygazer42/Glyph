@@ -110,7 +110,8 @@ def create_app() -> FastAPI:
         application.state.redis = None
         try:
             async with AsyncExitStack() as stack:
-                stack.push_async_callback(close_with_timeout, model_client.close)
+                if model_client is not None:
+                    stack.push_async_callback(close_with_timeout, model_client.close)
                 service = AgentService()
                 stack.push_async_callback(close_with_timeout, service.aclose)
                 await service.initialize()

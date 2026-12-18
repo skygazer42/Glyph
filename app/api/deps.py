@@ -8,6 +8,8 @@ from contextlib import AsyncExitStack
 from threading import Lock
 from typing import Optional
 
+from fastapi import HTTPException
+
 from app.agents.dsl_generator.dsl_extractor import DSLExtractor
 from app.agents.dsl_generator.dsl_generator import DSLGenerator
 from app.agents.dsl_generator.document_parser import DocumentParser
@@ -103,6 +105,8 @@ async def get_agent_service() -> AgentService:
     """获取统一 AgentService 实例"""
     global _agent_service
     if _agent_service is None:
+        if model_client is None:
+            raise HTTPException(status_code=503, detail="咨询模型尚未配置。")
         async with _agent_service_lock:
             if _agent_service is None:
                 service = AgentService()
@@ -121,7 +125,8 @@ async def close_dependencies() -> None:
     service, _agent_service = _agent_service, None
     knowledge, _knowledge_service = _knowledge_service, None
     async with AsyncExitStack() as stack:
-        stack.push_async_callback(close_with_timeout, model_client.close)
+        if model_client is not None:
+            stack.push_async_callback(close_with_timeout, model_client.close)
         if knowledge is not None:
             stack.push_async_callback(close_with_timeout, knowledge.close)
         if service is not None:

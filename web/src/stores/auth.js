@@ -1,12 +1,13 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import { useAppStore } from '@/stores/app'
+import { deploymentPath } from '@/utils/deploymentPath'
 
 async function requestAuth(path, options) {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 8000)
   try {
-    const response = await fetch(`/api/auth${path}`, {
+    const response = await fetch(deploymentPath(`/api/auth${path}`), {
       ...options,
       credentials: 'same-origin',
       cache: 'no-store',
