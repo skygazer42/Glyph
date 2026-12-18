@@ -15,6 +15,7 @@ web/node_modules/
 
 # Local tooling and generated verification artifacts
 .agents/
+.deploy/
 .oil-ui/
 .omx/
 .mypy_cache/

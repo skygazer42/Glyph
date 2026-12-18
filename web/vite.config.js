@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 export default defineConfig(({ mode }) => {
   const environment = loadEnv(mode, fileURLToPath(new URL('.', import.meta.url)), 'GLYPH_')
   return {
+    base: environment.GLYPH_PUBLIC_BASE || '/',
     plugins: [vue()],
     resolve: {
       alias: {

@@ -3,6 +3,7 @@ import { ElMessage } from 'element-plus'
 import router from '@/router'
 import { useAuthStore } from '@/stores/auth'
 import { useAppStore } from '@/stores/app'
+import { deploymentPath } from '@/utils/deploymentPath'
 
 export function redirectStaffToLogin() {
   useAuthStore().invalidate()
@@ -14,7 +15,7 @@ export function redirectStaffToLogin() {
 }
 
 const instance = axios.create({
-  baseURL: '/api',
+  baseURL: deploymentPath('/api'),
   timeout: 120000, // 增加到120秒,适配LightRAG较慢的查询
   headers: {
     'Content-Type': 'application/json'

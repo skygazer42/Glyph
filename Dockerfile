@@ -9,7 +9,7 @@ WORKDIR /app
 
 # System deps for building common Python wheels and curl for healthchecks
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends build-essential curl && \
+    apt-get install -y --no-install-recommends build-essential curl libzbar0 libgomp1 && \
     rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
