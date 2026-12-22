@@ -142,7 +142,7 @@
               <FileUploader
                 ref="attachmentUploaderRef"
                 variant="quiet"
-                :upload-url="workspace ? '/api/uploads/staff' : '/api/uploads'"
+                :upload-url="deploymentPath(workspace ? '/api/uploads/staff' : '/api/uploads')"
                 :headers="workspace ? auth.staffHeaders() : {}"
                 :drag="false"
                 :multiple="true"
@@ -354,6 +354,7 @@ import Text2SQLResult from '@/components/consultation/Text2SQLResult.vue'
 import { useChatHistory, useSessionList, conversationStorage, conversationStorageKey } from '@/composables/useLocalStorage'
 import { useAuthStore } from '@/stores/auth'
 import { redirectStaffToLogin } from '@/api/request'
+import { deploymentPath } from '@/utils/deploymentPath'
 import { useTheme } from '@/composables/useTheme'
 import PlatformMark from '@/components/brand/PlatformMark.vue'
 import ConsultationActions from '@/components/consultation/ConsultationActions.vue'
@@ -689,7 +690,7 @@ const sendMessageStream = async (userMessage) => {
     if (attachmentPayload.length) forwardedProps.attachments = attachmentPayload
     if (props.workspace && selectedConnectionId.value) forwardedProps.connection_id = selectedConnectionId.value
     if (props.workspace && text2sqlMode.value) forwardedProps.text2sql_mode = true
-    const response = await fetch(`/api${agentApi.aguiUrl}`, {
+    const response = await fetch(deploymentPath(`/api${agentApi.aguiUrl}`), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -810,7 +811,7 @@ const checkConnection = async () => {
   healthRequest = request
   checkingConnection.value = true
   try {
-    const response = await fetch('/api/health', { signal: request.controller.signal })
+    const response = await fetch(deploymentPath('/api/health'), { signal: request.controller.signal })
     if (healthRequest === request) {
       isConnected.value = response.ok
     }

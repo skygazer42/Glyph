@@ -5,7 +5,8 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
-RUN npm run check && npm run build
+ARG GLYPH_PUBLIC_BASE=/
+RUN npm run check && GLYPH_PUBLIC_BASE="$GLYPH_PUBLIC_BASE" npm run build
 
 FROM nginx:1.25-alpine
 

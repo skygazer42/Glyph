@@ -3,6 +3,7 @@
 # ============================================
 # Byte-compiled / optimized / DLL files
 .claude/
+.deploy/
 __pycache__/
 *.py[cod]
 *$py.class

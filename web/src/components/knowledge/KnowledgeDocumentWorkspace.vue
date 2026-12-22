@@ -23,7 +23,7 @@
           </div>
         </div>
         <div class="kdw-heading-actions">
-          <el-button v-if="workspace.source_url" tag="a" :href="workspace.source_url" target="_blank" rel="noopener noreferrer" :icon="TopRight">原始文件</el-button>
+          <el-button v-if="workspace.source_url" tag="a" :href="getSourceUrl(workspace.source_url)" target="_blank" rel="noopener noreferrer" :icon="TopRight">原始文件</el-button>
           <el-button :icon="Back" @click="emit('back')">{{ returnLabel }}</el-button>
         </div>
       </header>
@@ -193,6 +193,7 @@
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { ArrowLeft, ArrowRight, Back, Check, Document, Loading, Minus, Plus, Refresh, Search, TopRight, Upload, Warning } from '@element-plus/icons-vue'
 import { knowledgeApi } from '@/api'
+import { getSourceUrl } from '@/utils/policyPresentation'
 import '@/styles/knowledge-workspace.css'
 
 const props = defineProps({

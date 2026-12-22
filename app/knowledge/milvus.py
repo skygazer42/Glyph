@@ -8,7 +8,6 @@ Supports backends:
 
 import json
 import logging
-import os
 from typing import Any, Dict, List, Optional, Tuple
 from uuid import uuid4
 
@@ -202,6 +201,11 @@ class MilvusStore:
             raise RuntimeError("Milvus collection is not initialized")
         if top_k <= 0:
             raise ValueError("top_k must be positive")
+        # Chat credentials are scoped to chat only. Without a dedicated
+        # embedding key, keep the normal no-evidence path for policy answers.
+        if self.backend == "openai" and not settings.embedding.openai_api_key:
+            return [], []
+
         # Generate query embedding
         query_emb = self._embed_texts([query])[0]
 
@@ -284,7 +288,7 @@ class MilvusStore:
         """OpenAI embeddings."""
 
         # 使用 settings.embedding 配置
-        api_key = settings.embedding.openai_api_key or os.getenv("LLM_API_KEY")
+        api_key = settings.embedding.openai_api_key
         base_url = settings.embedding.openai_base_url
 
         if not api_key:

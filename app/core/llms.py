@@ -37,6 +37,6 @@ def _create_model_client() -> OpenAIChatCompletionClient:
     )
 
 
-model_client = _create_model_client()
+model_client = _create_model_client() if settings.model.llm_api_key else None
 
 __all__ = ["model_client"]
